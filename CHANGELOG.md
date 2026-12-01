@@ -3,6 +3,11 @@
 All notable changes to the Shadowbox site (https://shadowbox.shklr.org/) are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are Brasília time (BRT).
 
+## [Unreleased]
+
+### Fixed
+- Guestbook and Contact: the Google Forms are embedded on the page (`viewform?embedded=true`) so Google's own confirmation or rejection is visible. The previous native forms posted with `no-cors` and could thank the visitor after a silent rejection. An "Open in Google Forms" / "Abrir no Google Forms" link remains if third-party iframes are blocked.
+
 ## [1.15.0] - 2026-10-31
 
 ### Changed
