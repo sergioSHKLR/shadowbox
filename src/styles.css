@@ -1097,39 +1097,25 @@ button.rank-step:hover, button.rank-step:focus-visible { outline: 2px solid var(
 /* Bio stamps (Oct 2026): the old PAO stamp split into three. Same ink texture, font and stroke (one generator); the PNGs
    are alpha masks so each theme sets its own ink. Round stamps share one size; UNCLAS is a separate black block. */
 
-/* Guestbook / Contact (Oct 2026): Logbook card language. Panel surface + light border + 6px radius; inputs like the
-   "In my own words" fields; goldenrod primary button (nav-btn on). No visible page headers (sr-only h1). */
+/* Guestbook / Contact: Logbook card language. Panel surface + light border + 6px radius.
+   Google Forms are embedded (viewform?embedded=true) so Google's own confirmation is visible.
+   The card keeps padding around the iframe, the Guestbook privacy note, and the fallback link.
+   No visible page headers (sr-only h1). */
 .site-page { margin-inline: auto; --site-panel: color-mix(in srgb, var(--color-ivory) 88%, #fff); --site-border: var(--color-line); display: grid; gap: 0.9rem; max-width: 40rem; }
 [data-theme="dark"] .site-page { --site-panel: #1a2130; --site-border: #2a3344; }
 .site-card { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--site-border); border-radius: 6px; background: var(--site-panel); }
-.site-form { display: grid; gap: 0.75rem; }
-.site-field { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--color-quiet); }
-[data-theme="dark"] .site-field { color: #c4b8a6; }
-.site-field input, .site-field textarea {
-  width: 100%; box-sizing: border-box; padding: 0.5rem 0.6rem; border: 1px solid var(--color-line); border-radius: 6px;
-  background: #fff; color: var(--color-ink, inherit); font: inherit; font-size: 0.95rem; line-height: 1.4;
-}
-.site-field textarea { resize: vertical; min-height: 7.5rem; }
-.site-field input:focus-visible, .site-field textarea:focus-visible { outline: 2px solid var(--color-brass-bright); outline-offset: 1px; border-color: var(--color-navy); }
-[data-theme="dark"] .site-field input, [data-theme="dark"] .site-field textarea { background: #10141b; color: var(--color-ivory); border-color: color-mix(in srgb, var(--color-ivory) 30%, transparent); }
-.site-form-bar { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
-.site-form-bar .nav-btn { min-height: 44px; padding: 0.25rem 1.1rem; }
-.site-form-status { font-size: 0.85rem; }
 .contact-whatsapp-row { display: flex; }
 .guest-card .contact-whatsapp-row { margin-bottom: 0.85rem; }
 .guest-card .contact-whatsapp-row:last-child { margin: 0.85rem 0 0; }
 .contact-whatsapp { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 1rem; text-decoration: none; }
-.contact-thanks { margin: 0 0 0.7rem; font-size: 1rem; }
-.guest-card { border: 1px solid var(--site-border); }
-.site-form, .gb-form { border: 0; box-shadow: none; background: transparent; padding: 0; }
-.guest-alt { margin: 0; font-size: 0.85rem; }
+.guest-card { border: 1px solid var(--site-border); padding: 0.9rem 1rem; overflow: visible; }
+.guest-card .guest-frame {
+  display: block; width: 100%; margin: 0; max-width: none; border: 0;
+  height: min(38rem, calc(100dvh - 14rem)); min-height: 26rem; background: #fff;
+}
+.guest-alt { margin: 0.75rem 0 0; font-size: 0.85rem; }
 .guest-alt a { color: var(--color-navy); }
 [data-theme="dark"] .guest-alt a { color: var(--color-goldenrod, #daa520); }
-/* Native guestbook form (Oct 2026): the card has padding again (it framed the iframe edge to edge before). */
-.guest-card { padding: 0.9rem 1rem; overflow: visible; }
-.site-field-opt { font-style: normal; opacity: 0.8; }
-.site-field textarea[aria-invalid="true"] { border-color: #b3261e; }
-[data-theme="dark"] .site-field textarea[aria-invalid="true"] { border-color: #f2b8b5; }
 
 /* Travel Book active stop row (Oct 2026): light = cream with forced navy text; dark = navy surface, goldenrod left bar
    and outline, ivory text (the cream row had near-white dark-mode text on it). */
@@ -1190,8 +1176,8 @@ button.rank-step:hover, button.rank-step:focus-visible { outline: 2px solid var(
 .app-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .app-toast { transition: none; } }
 
-/* Guestbook privacy note (Oct 2026): small muted helper text above Sign; the Contact link matches .guest-alt a. */
-.gb-privacy { margin: 0; font-size: 0.8rem; line-height: 1.45; }
+/* Guestbook privacy note: small muted helper text above the embed; the Contact link matches .guest-alt a. */
+.gb-privacy { margin: 0 0 0.75rem; font-size: 0.8rem; line-height: 1.45; }
 .gb-privacy-link {
   display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--color-navy);
   text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
@@ -1546,7 +1532,7 @@ object.cx-art { color-scheme: light; }
 }
 
 /* ---- Toggles, chips, tabs, text buttons: one pill ---- */
-.nav-btn:not(.icon-btn), .uprog-looks .nav-btn, .site-form-bar .nav-btn, .map-filter .nav-btn:not(.pin-num) {
+.nav-btn:not(.icon-btn), .uprog-looks .nav-btn, .map-filter .nav-btn:not(.pin-num) {
   min-height: var(--ui-tap) !important; border-radius: 999px !important; border: 1px solid var(--ui-border) !important;
   background: transparent !important; color: var(--ui-fg) !important; box-shadow: none !important;
 }
@@ -1556,7 +1542,7 @@ object.cx-art { color-scheme: light; }
 /* Logbook tabs: file-folder tabs joined to their panel (Oct 20 2026), styled in logbook.css; no pill overrides here. */
 
 /* ---- Primary button ---- */
-.cx-modal-go, .cx-intro-go, .site-form-bar .nav-btn[type="submit"] {
+.cx-modal-go, .cx-intro-go {
   min-height: var(--ui-tap) !important; padding: 0.45rem 1.2rem !important; border-radius: 999px !important;
   border: 1px solid var(--ui-primary-bg) !important; background: var(--ui-primary-bg) !important; color: var(--ui-primary-fg) !important;
 }
